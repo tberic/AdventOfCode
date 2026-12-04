@@ -31,24 +31,3 @@ for i, (y1, x1) in enumerate(trees):
                 squares += 1
 
 print(squares)
-
-# sol = set()
-# for y in range(m):
-#     for x in range(n):
-#         for dy in range(m):
-#             for dx in range(n):
-#                 if dy == 0 and dx == 0:
-#                     continue
-
-#                 points = (
-#                     (y, x),
-#                     (y + dy, x + dx),
-#                     (y + dx, x - dy),
-#                     (y + dx + dy, x - dy + dx),
-#                 )
-
-#                 if all(0 <= py < m and 0 <= px < n for py, px in points):
-#                     if all(grid[py][px] == '#' for py, px in points):
-#                         sol.add(tuple(sorted(points)))
-
-# print(len(sol))
