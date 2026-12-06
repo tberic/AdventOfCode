@@ -29,6 +29,13 @@ def update_pos(y, x, dir):
         return (y+1, x)
 
 
+def one_step(node, next_node, edges):
+    all_node_neighbors = neighbors_of_neighbors(node, next_node, edges)
+    node = next_node
+    next_node = neighbor_not_in_set(next_node, all_node_neighbors, edges)
+    return node, next_node
+
+
 def go_to_end(node, next_node, dir, nconnections, edges, pos):
     y, x = pos[node]
     pos[next_node] = update_pos(y, x, dir)
@@ -36,9 +43,7 @@ def go_to_end(node, next_node, dir, nconnections, edges, pos):
     while len(edges[next_node]) > nconnections:
         print(next_node, pos[next_node])
 
-        all_node_neighbors = neighbors_of_neighbors(node, next_node, edges)
-        node = next_node
-        next_node = neighbor_not_in_set(next_node, all_node_neighbors, edges)
+        node, next_node = one_step(node, next_node, edges)
 
         y, x = pos[node]
         pos[next_node] = update_pos(y, x, dir)
@@ -118,52 +123,47 @@ for c in candidates_for_up:
 node = left_node
 up_node, node = go_to_end(node, up_node, 'U', 2, connections, pos)
 
-print(up_node, pos[up_node])
-print('CORNER, now going right')
-
 corner = up_node
-print(connections[corner])
-
-
-# go right to the other corner
-node = '1168'
-right_node = '747'
-right_node, node = go_to_end(node, right_node, 'R', 2, connections, pos)
-
-print(right_node, pos[right_node])
-print('CORNER, now going down')
-
-corner = right_node
-print(connections[corner])
-
-# go down to the other corner
-node = '145'
-down_node = '1255'
-down_node, node = go_to_end(node, down_node, 'D', 2, connections, pos)
-
-print(down_node, pos[down_node])
-print('CORNER, now going left')
-corner = down_node
-print(connections[corner])
-
-
-# go left to the other corner
-node = '844'
-left_node = '1320'
-left_node, node = go_to_end(node, left_node, 'L', 2, connections, pos)
-
-print(left_node, pos[left_node])
-print('CORNER, now going up')
-corner = left_node
-print(connections[corner])
-
-
-# go up to the other corner
-node = '636'
-up_node = '330'
-up_node, node = go_to_end(node, up_node, 'U', 2, connections, pos)
-
-print(up_node, pos[up_node])
+print(corner, pos[corner])
 print('CORNER, now going right')
-corner = up_node
 print(connections[corner])
+
+row1_start = None
+row2_start = '1168'
+row2_next = '747'
+while True:
+    print('NEW ROW')
+    
+    # row1_start = row2_start
+    # row1_next = row2_next
+
+    [new_row2_start] = list(set(connections[row2_start]) - set([row1_start, row2_next]))
+    [new_row2_next] = list(set(connections[row2_next]) & set(connections[new_row2_start]) - set([row2_start]))
+    row1_start = row2_start
+    row1_next = row2_next
+    row2_start = new_row2_start
+    row2_next = new_row2_next
+    
+    if len(connections[row2_start]) == 2:
+        break
+
+    if '2026' in pos:
+        break
+
+    node = row1_start
+    right_node = row1_next
+    row2 = row2_start
+    while True:
+        print(node)
+        
+        y, x = pos[node]
+        [row2] = list(set(connections[right_node]) & set(connections[row2]) - set([node]))
+        pos[row2] = (y+1, x+1)
+        pos[right_node] = (y, x+1)
+        node, right_node = one_step(node, right_node, connections)
+
+        if len(connections[right_node]) < len(connections[node]):
+            break
+
+
+print(pos['2026'])
