@@ -1,0 +1,3 @@
+Seed: 12345678
+Password start: 50
+Password length: 1
